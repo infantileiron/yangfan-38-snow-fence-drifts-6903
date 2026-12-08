@@ -1,0 +1,18 @@
+{
+  "title": "测绳队同轮交接合单",
+  "description": "米制与英尺轮队分段提交的同轮走线记录，按 2 cm 容差归并同桩位、保留原始读数，并以只追加账本签发交接单与补充单。",
+  "columns": [
+    {"key": "reading_id", "label": "读数编号", "type": "text"},
+    {"key": "team", "label": "测绳队", "type": "text", "choices": ["metric", "imperial"]},
+    {"key": "survey_round", "label": "观测轮次", "type": "text"},
+    {"key": "transect", "label": "样线编号", "type": "text"},
+    {"key": "segment", "label": "交接分段", "type": "text"},
+    {"key": "stake_id", "label": "交界桩号", "type": "text", "optional": true},
+    {"key": "along", "label": "沿栅距离（按 coord_unit）", "type": "number", "min": 0, "max": 1000},
+    {"key": "downwind", "label": "下风向距离（按 coord_unit）", "type": "number", "min": 0, "max": 500},
+    {"key": "depth", "label": "雪深读数（按 depth_unit，空白样带留空）", "type": "number", "min": 0, "max": 2400, "optional": true},
+    {"key": "coord_unit", "label": "坐标单位", "type": "text", "choices": ["m", "ft"]},
+    {"key": "depth_unit", "label": "雪深单位", "type": "text", "choices": ["m", "in"]},
+    {"key": "idem_key", "label": "送达幂等键", "type": "text", "optional": true}
+  ]
+}

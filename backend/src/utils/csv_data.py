@@ -5,7 +5,7 @@ import json
 import math
 
 
-def parse_csv(contents, columns):
+def parse_csv(contents, columns, key_field="sample_id"):
     keys = [field["key"] for field in columns]
     try:
         reader = csv.DictReader(io.StringIO(contents.lstrip("\ufeff"), newline=""), strict=True)
@@ -19,10 +19,10 @@ def parse_csv(contents, columns):
             if None in record or None in record.values():
                 raise ValueError(f"第 {line} 行列数与表头不符。")
             converted = {field["key"]: coerce(record[field["key"]].strip(), field, line) for field in columns}
-            sample = converted["sample_id"]
-            if sample in seen:
-                raise ValueError(f"第 {line} 行样本编号重复：{sample}")
-            seen.add(sample)
+            primary = converted[key_field]
+            if primary in seen:
+                raise ValueError(f"第 {line} 行编号重复：{primary}")
+            seen.add(primary)
             rows.append(converted)
     except csv.Error as exc:
         raise ValueError(f"CSV 格式错误：{exc}") from exc

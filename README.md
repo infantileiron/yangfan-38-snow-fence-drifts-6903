@@ -20,6 +20,7 @@
 | 雪深曲面重建 | `POST /api/runs` 提交异步计算，`GET /api/runs/{id}` 读取状态、结果和指标 |
 | 补测坐标预测 | `GET /api/domain/snow-transect-packets/{run_id}` 提供下游结构化数据，`GET /api/runs/{id}/csv` 导出明细 |
 | 样线补测包 | `POST /api/runs/{id}/review` 复核签发，`GET /api/runs/{id}/handoff.csv` 导出已签发项目 |
+| 测绳队交接合单 | `POST /api/handoff/evidence`（或 `/evidence/csv`）同轮分段记录幂等合单，`POST /api/handoff/documents` 签发冻结交接单、`/documents/{id}/supplement` 另发补充单，`GET /api/handoff/tasks` 去重待办，`GET /api/handoff/documents/{id}/csv` 导出保留原始读数的交接单 |
 | 审计 | `GET /api/audit` 读取导入、计算、签发、退回记录 |
 
 ## 模型与输入
